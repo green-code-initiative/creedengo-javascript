@@ -7,6 +7,11 @@ updates:
       - "/test-project"
     schedule:
       interval: "weekly"
+    rebase-strategy: "auto"
+    ignore:
+      - dependency-name: "typescript"
+        versions:
+          - ">=7"
     groups:
       npm:
         patterns:
@@ -16,12 +21,14 @@ updates:
     directory: "/sonar-plugin"
     schedule:
       interval: "weekly"
+    rebase-strategy: "auto"
     groups:
       sonar-plugin-maven:
         patterns:
           - "*"
     ignore:
       # SonarQube-related versions are updated manually
+      - dependency-name: "org.sonarsource.analyzer-commons:sonar-analyzer-commons"
       - dependency-name: "org.sonarsource.api.plugin:sonar-plugin-api"
       - dependency-name: "org.sonarsource.javascript:api"
 
@@ -29,6 +36,7 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    rebase-strategy: "auto"
     groups:
       github-actions:
         patterns:
