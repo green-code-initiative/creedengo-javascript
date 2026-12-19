@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Avoid a false positive for Vue images with a bound `:src` attribute
+
 ## [3.2.0] - 2026-11-20
 
 ### Added

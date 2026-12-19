@@ -88,7 +88,12 @@ const tests = {
 };
 
 const vueTests = {
-  valid: ["<template><img src='logo.svg' alt='Logo'/></template>"],
+  valid: [
+    "<template><img src='logo.svg' alt='Logo'/></template>",
+    `<template>
+      <img :src="'/img/' + path"/>
+    </template>`,
+  ],
   invalid: [
     {
       code: "<template><img src=''/></template>",

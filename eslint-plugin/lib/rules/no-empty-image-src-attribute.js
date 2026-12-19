@@ -44,7 +44,14 @@ module.exports = {
       VElement(node) {
         if (getVueElementName(node) !== "img") return;
 
-        const srcAttr = getVueAttribute(node, "src");
+        const srcAttr =
+          getVueAttribute(node, "src") ||
+          node.startTag.attributes.find(
+            (attr) =>
+              attr.directive &&
+              attr.key?.name?.name === "bind" &&
+              attr.key.argument?.name === "src",
+          );
         const srcValue = srcAttr?.value?.value;
 
         if (srcValue === "" || !srcAttr) {
