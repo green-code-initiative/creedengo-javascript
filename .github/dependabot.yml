@@ -1,0 +1,35 @@
+---
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/eslint-plugin"
+      - "/test-project"
+    schedule:
+      interval: "weekly"
+    groups:
+      npm:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "maven"
+    directory: "/sonar-plugin"
+    schedule:
+      interval: "weekly"
+    groups:
+      sonar-plugin-maven:
+        patterns:
+          - "*"
+    ignore:
+      # SonarQube-related versions are updated manually
+      - dependency-name: "org.sonarsource.api.plugin:sonar-plugin-api"
+      - dependency-name: "org.sonarsource.javascript:api"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
